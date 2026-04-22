@@ -13,7 +13,12 @@ export interface GraphQLRequestConfig {
  */
 export interface GraphQLResponseBody<T = unknown> {
   data?: T;
-  errors?: Array<{ message: string; locations?: unknown; path?: unknown }>;
+  errors?: Array<{
+    message: string;
+    locations?: unknown;
+    path?: unknown;
+    extensions?: unknown;
+  }>;
 }
 
 /**

@@ -1,7 +1,9 @@
 import gocConfig from "../goc.config";
 
-/** GraphQL 默认客户端实例的配置（endpoint、headers） */
+/** GraphQL 默认实例：仅只读 Hasura + 非敏感头 */
 export const graphqlClientInstanceConfig = {
-  endpoint: gocConfig.endpoint,
-  headers: gocConfig.headers,
+  endpoint: gocConfig.hasuraGraphqlEndpoint,
+  headers: gocConfig.hasuraReadHeaders ?? {},
 };
+
+export const mpBackendApiBase = gocConfig.mpBackendApiBase;

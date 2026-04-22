@@ -1,14 +1,19 @@
 import { graphqlClientInstanceConfig as config } from "@/project-config";
 import { GraphQLClient } from "./graphql-client";
+import { getHasuraReadAuthHeaders } from "./hasura-read-headers";
 import { uniRequestFetch } from "./uni-fetch";
 import type { RequestInterceptor, ResponseInterceptor } from "./types";
 
 const endpoint = config.endpoint;
 const headers = config.headers ?? {};
 
-const requestInterceptor: RequestInterceptor = (cfg) => ({
+const requestInterceptor: RequestInterceptor = async (cfg) => ({
   ...cfg,
-  headers: { ...cfg.headers, ...headers },
+  headers: {
+    ...cfg.headers,
+    ...headers,
+    ...(await getHasuraReadAuthHeaders()),
+  },
 });
 
 const responseInterceptor: ResponseInterceptor = (response) => response;

@@ -20,6 +20,8 @@ export const getUser = async ({
         nickname
         bio
         mobile
+        avatar_url
+        role
       }
     }
   `;
