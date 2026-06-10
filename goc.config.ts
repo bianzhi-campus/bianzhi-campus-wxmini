@@ -7,7 +7,6 @@
  * - 增删改：一律走 mpBackendApiBase 下的 REST API。
  */
 const config = {
-
   hasuraGraphqlEndpoint:
     import.meta.env.VITE_HASURA_GRAPHQL_URL ??
     "https://hasura-bianzhi-campus-1.weweknow.com/v1/graphql",
